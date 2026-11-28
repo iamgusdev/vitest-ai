@@ -1,0 +1,33 @@
+{
+  "name": "@vitest-ai/test-app",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite dev",
+    "preview": "vite preview",
+    "typecheck": "vue-tsc --noEmit",
+    "test:browser": "vitest run",
+    "test:browser:install": "playwright install chromium",
+    "cases:run": "node scripts/run-cases.mjs"
+  },
+  "dependencies": {
+    "element-plus": "catalog:frontend",
+    "vue": "catalog:frontend",
+    "vue-router": "catalog:frontend"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "catalog:dev",
+    "@types/node": "catalog:dev",
+    "@vitejs/plugin-vue": "catalog:dev",
+    "@vitest/browser-playwright": "catalog:dev",
+    "@vitest/ui": "catalog:dev",
+    "playwright": "catalog:dev",
+    "typescript": "catalog:dev",
+    "vite": "catalog:dev",
+    "vitest": "catalog:dev",
+    "vitest-ai": "workspace:*",
+    "vitest-browser-vue": "catalog:dev",
+    "vue-tsc": "catalog:dev"
+  }
+}

@@ -1,0 +1,10 @@
+node_modules/
+dist/
+coverage/
+html/
+.vitest-ai/
+.vitest/
+.audit/
+.eslintcache
+.turbo/
+*.tgz

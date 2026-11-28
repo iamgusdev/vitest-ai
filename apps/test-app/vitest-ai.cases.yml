@@ -1,0 +1,50 @@
+version: 1
+cases:
+  - id: CASE-OVERVIEW
+    revision: 290c87cc-8694-44b8-a81f-9b86c9ac19e5
+    scenario: 从首页打开「概览」。
+    expected: 统计显示共 4 张工单，其中 3 张待处理、1 张已完成。
+    module: src/pages/OverviewPage.vue
+    binding:
+      file: test/tickets.browser.test.ts
+      project: chromium
+  - id: CASE-NAVIGATION
+    revision: 1ecc1b6d-58fc-4d4c-8e75-b504c88f07de
+    scenario: 在概览点击「待处理」统计卡片。
+    expected: 打开工单列表，「待处理」筛选已选中，且不显示已完成的工单。
+    module: src/pages/OverviewPage.vue
+    binding:
+      file: test/tickets.browser.test.ts
+      project: chromium
+  - id: CASE-SEARCH
+    revision: 317dad42-0424-481c-b4a8-f92d189ec1f6
+    scenario: 在工单列表搜索「导出」，再改成一个不存在的关键词并清空。
+    expected: 第一次只显示包含「导出」的工单。第二次出现空列表提示。清空后恢复 4 张工单。
+    module: src/pages/TicketsPage.vue
+    binding:
+      file: test/tickets.browser.test.ts
+      project: chromium
+  - id: CASE-REQUIRED
+    revision: cd5e65a9-3273-48ad-a174-6f791b76eced
+    scenario: 打开新建工单对话框，标题只输入空格后按 Enter。
+    expected: 对话框保持打开，显示「请输入工单标题」，标题框获得焦点，列表仍有 4 张工单。
+    module: src/components/TicketForm.vue
+    binding:
+      file: test/tickets.browser.test.ts
+      project: chromium
+  - id: CASE-CREATE
+    revision: 622666ce-869f-43cc-ba31-81a3c3b8f94b
+    scenario: 在「已完成」筛选下新建工单，标题两侧带空格并选择「高」优先级。
+    expected: 提交后关闭弹窗，列表切到「全部」，新工单显示去除两侧空格后的标题、待处理状态及高优先级，概览总量增至 5。
+    module: src/pages/TicketsPage.vue
+    binding:
+      file: test/tickets.browser.test.ts
+      project: chromium
+  - id: CASE-COMPLETE
+    revision: 7d99e1d7-788c-4fba-bc58-4500ca370695
+    scenario: 筛选待处理工单，将「导出巡检记录」标记为完成。
+    expected: 该工单从待处理列表消失，出现在已完成列表。概览变为 2 张待处理、2 张已完成。
+    module: src/pages/TicketsPage.vue
+    binding:
+      file: test/tickets.browser.test.ts
+      project: chromium

@@ -1,0 +1,30 @@
+{
+  "name": "vitest-ai-monorepo",
+  "type": "module",
+  "private": true,
+  "packageManager": "pnpm@12.23.0",
+  "engines": {
+    "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev",
+    "lint": "eslint .",
+    "typecheck": "turbo run typecheck",
+    "knip": "knip",
+    "test": "turbo run test",
+    "test:browser": "turbo run test:browser",
+    "cases:run": "turbo run cases:run",
+    "ci": "turbo run build lint typecheck knip test publint"
+  },
+  "devDependencies": {
+    "@antfu/eslint-config": "catalog:dev",
+    "eslint": "catalog:dev",
+    "eslint-plugin-format": "catalog:dev",
+    "eslint-plugin-slop": "catalog:dev",
+    "eslint-plugin-sonarjs": "catalog:dev",
+    "knip": "catalog:dev",
+    "turbo": "catalog:dev",
+    "typescript": "catalog:dev"
+  }
+}

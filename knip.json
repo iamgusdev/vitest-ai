@@ -1,0 +1,12 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "workspaces": {
+    "apps/test-app": {
+      "entry": ["vite.config.ts"],
+      "vite": { "config": [] }
+    },
+    "packages/vitest-ai": {
+      "project": ["src/**/*.ts", "test/**/*.ts"]
+    }
+  }
+}

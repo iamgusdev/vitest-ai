@@ -1,0 +1,65 @@
+{
+  "name": "vitest-ai",
+  "type": "module",
+  "version": "0.2.0",
+  "description": "Use Vitest from MCP coding agents and inspect native test reports.",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mdrrrrrr/vitest-ai.git"
+  },
+  "os": [
+    "darwin",
+    "linux"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.mts",
+      "import": "./dist/index.mjs"
+    }
+  },
+  "bin": {
+    "vitest-ai": "./dist/cli.mjs"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc",
+    "test": "vitest run",
+    "test:browser": "vitest run --config vitest.browser.config.ts",
+    "prepack": "pnpm run build",
+    "publint": "publint"
+  },
+  "peerDependencies": {
+    "@vitest/ui": "5.1.2",
+    "vite": "8.4.0",
+    "vitest": "5.1.2"
+  },
+  "peerDependenciesMeta": {
+    "@vitest/ui": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@modelcontextprotocol/server": "catalog:prod",
+    "@osdlc/file-lock": "catalog:prod",
+    "yaml": "catalog:prod",
+    "zod": "catalog:prod"
+  },
+  "devDependencies": {
+    "@modelcontextprotocol/client": "catalog:dev",
+    "@types/node": "catalog:dev",
+    "@vitest/ui": "catalog:dev",
+    "playwright": "catalog:dev",
+    "publint": "catalog:dev",
+    "tsdown": "catalog:dev",
+    "typescript": "catalog:dev",
+    "vite": "catalog:dev",
+    "vitest": "catalog:dev"
+  }
+}

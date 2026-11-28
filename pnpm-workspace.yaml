@@ -1,0 +1,43 @@
+minimumReleaseAgeExcludePrune: true
+minimumReleaseAgeExclude:
+  - '@eslint/config-array@0.23.7'
+  - eslint@10.16.0
+
+trustPolicy: no-downgrade
+shellEmulator: true
+
+packages:
+  - 'apps/*'
+  - 'packages/*'
+
+catalogs:
+  dev:
+    '@antfu/eslint-config': ^10.0.0
+    '@modelcontextprotocol/client': 2.4.0
+    '@types/node': ^24.0.0
+    '@vitejs/plugin-vue': ^6.0.11
+    '@vitest/browser-playwright': 5.1.2
+    '@vitest/ui': 5.1.2
+    eslint: ^10.16.0
+    eslint-plugin-format: ^2.0.1
+    eslint-plugin-slop: ^0.1.3
+    eslint-plugin-sonarjs: ^4.2.3
+    knip: ^6.48.0
+    playwright: ^1.65.1
+    publint: ^0.3.25
+    tsdown: ^0.23.7
+    turbo: ^2.11.13
+    typescript: ^6.0.0
+    vite: ^8.4.0
+    vitest: 5.1.2
+    vitest-browser-vue: ^3.1.0
+    vue-tsc: ^3.3.14
+  frontend:
+    element-plus: 2.14.8
+    vue: ^3.5.46
+    vue-router: ^4.6.5
+  prod:
+    '@modelcontextprotocol/server': 2.4.0
+    '@osdlc/file-lock': ^0.4.0
+    yaml: ^2.9.1
+    zod: ^4.6.7

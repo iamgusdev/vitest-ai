@@ -1,0 +1,45 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**"]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "//#lint": {},
+    "typecheck": {},
+    "//#knip": {},
+    "vitest-ai#test": {
+      "dependsOn": ["build"],
+      "cache": false,
+      "passThroughEnv": ["VITEST_AI_TEST_CLI", "VITEST_AI_TEST_MODULES", "VITEST_AI_TEST_PLUGIN"]
+    },
+    "vitest-ai#test:browser": {
+      "dependsOn": ["build"],
+      "cache": false,
+      "passThroughEnv": ["VITEST_AI_TEST_CHROME", "VITEST_AI_TEST_CLI", "VITEST_AI_TEST_MODULES", "VITEST_AI_TEST_PLUGIN"]
+    },
+    "vitest-ai#publint": {
+      "dependsOn": ["build"]
+    },
+    "@vitest-ai/test-app#dev": {
+      "dependsOn": ["^build"],
+      "cache": false,
+      "persistent": true
+    },
+    "@vitest-ai/test-app#typecheck": {
+      "dependsOn": ["^build"]
+    },
+    "@vitest-ai/test-app#test:browser": {
+      "dependsOn": ["^build"],
+      "cache": false
+    },
+    "@vitest-ai/test-app#cases:run": {
+      "dependsOn": ["^build"],
+      "cache": false
+    }
+  }
+}
